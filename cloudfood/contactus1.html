@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Cloud Food</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+        a {
+            text-decoration: none;
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: linear-gradient(90deg, #2980b9, #8e44ad); /* Gradient background */
+            padding: 15px 20px;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li {
+            margin-right: 20px;
+        }
+        nav ul a {
+            color: #fff;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            font-size: 1.2rem;
+        }
+        nav ul a:hover {
+            background-color: #34495e;
+        }
+        nav ul a i {
+            margin-right: 8px;
+        }
+
+        /* Contact Us Section */
+        .contact-us {
+            text-align: center;
+            padding: 70px 20px;
+            background: linear-gradient(45deg, #f39c12, #f1c40f); /* Bright gradient */
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+        }
+        .contact-us h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+        }
+        .contact-us p {
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+
+        /* Contact Information */
+        .contact-info {
+            background-color: #ecf0f1;
+            padding: 25px;
+            margin: 30px auto;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            color: #2c3e50;
+        }
+        .contact-info p {
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background-color: #fff;
+            padding: 30px;
+            margin: 30px auto;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+        }
+        .contact-form label {
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .contact-form input, 
+        .contact-form textarea {
+            margin-bottom: 20px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .contact-form button {
+            padding: 12px 25px;
+            background-color: #27ae60;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        .contact-form button:hover {
+            background-color: #2ecc71;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: #fff;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .contact-info, .contact-form {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="videorefer.html"><i class="fas fa-video"></i>Reference Videos</a></li>
+            <li><a href="foodschedule1.html"><i class="fas fa-apple-alt"></i>Health Benefits</a></li>
+            <li><a href="aboutus1.html"><i class="fas fa-info-circle"></i>About Us</a></li>
+            <li><a href="contactus1.html"><i class="fas fa-phone-alt"></i>Contact Us</a></li>
+            <li><a href="orders.html"><i class="fas fa-clipboard-list"></i>Orders</a></li>
+        </ul>
+    </nav>
+
+    <!-- Contact Us Section -->
+    <section class="contact-us">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you! Whether you have questions about our meal plans, need assistance, or want to provide feedback, feel free to reach out.</p>
+    </section>
+
+    <!-- Contact Information -->
+    <div class="contact-info">
+        <h2>Our Contact Information</h2>
+        <p><strong>Email:</strong> support@cloudfood.com</p>
+        <p><strong>Phone:</strong> +91 12345 67890</p>
+        <p><strong>Address:</strong> Cloud Food HQ, 123 Healthy Lane, Wellness City, India</p>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form action="submit_form.php" method="POST">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Cloud Food. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

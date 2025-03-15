@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Reference</title>
+    <!-- Include Font Awesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+        /* Navbar Styles */
+        nav {
+            background-color: #333;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        nav i {
+            font-size: 18px;
+        }
+
+        /* Video Container */
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .video iframe {
+            width: 300px;
+            height: 200px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Background and Heading Styles */
+        .header {
+            background-color: aquamarine;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .header h1 {
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="videorefer.html"><i class="fas fa-video"></i> Reference Videos</a>
+        <a href="foodschedule1.html"><i class="fas fa-apple-alt"></i> Health Benefits</a>
+        <a href="aboutus1.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="contactus1.html"><i class="fas fa-phone-alt"></i> Contact Us</a>
+        <a href="orders.html"><i class="fas fa-shopping-cart"></i> Orders</a>
+    </nav>
+
+    <div class="header">
+        <h1>REFERENCE VIDEOS FOR TASTY FOOD</h1>
+    </div>
+
+    <div class="video-container">
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID1" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID2" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID3" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <div class="video-container">
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID4" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID5" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="video">
+            <iframe src="https://www.youtube.com/embed/VIDEO_ID6" frameborder="0" allowfullscreen></iframe>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { max-width: 500px; margin: auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        h1 { text-align: center; color: #333; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+        input, select, button { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .error { color: red; font-size: 0.9em; }
+        .success { color: green; font-size: 1em; text-align: center; }
+    </style>
+</head>
+<body>
+
+<h1>Employee Registration</h1>
+<form id="registrationForm" onsubmit="return validateForm();">
+    <label for="name">Name:</label>
+    <input type="text" id="name" placeholder="Enter your name">
+    <span id="nameError" class="error"></span>
+
+    <label for="dob">Date of Birth:</label>
+    <input type="date" id="dob">
+    <span id="dobError" class="error"></span>
+
+    <label for="gender">Gender:</label>
+    <select id="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+    <span id="genderError" class="error"></span>
+
+    <label for="state">State:</label>
+    <select id="state" onchange="showCities()">
+        <option value="">Select State</option>
+        <option value="Telangana">Telangana</option>
+        <option value="Andhra Pradesh">Andhra Pradesh</option>
+        <option value="Karnataka">Karnataka</option>
+    </select>
+    <span id="stateError" class="error"></span>
+
+    <label for="city">City:</label>
+    <select id="city">
+        <option value="">Select City</option>
+    </select>
+    <span id="cityError" class="error"></span>
+
+    <label for="email">Email ID:</label>
+    <input type="email" id="email" placeholder="Enter your email">
+    <span id="emailError" class="error"></span>
+
+    <label for="accountNumber">Account Number:</label>
+    <input type="text" id="accountNumber" placeholder="Enter your account number">
+    <span id="accountNumberError" class="error"></span>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" placeholder="Enter your password">
+    <span id="passwordError" class="error"></span>
+
+    <label for="confirmPassword">Confirm Password:</label>
+    <input type="password" id="confirmPassword" placeholder="Confirm your password">
+    <span id="confirmPasswordError" class="error"></span>
+    <button type="button" onclick="validateForm();">Register</button>
+
+    <p id="successMessage" class="success"></p>
+</form>
+
+<script>
+    function showCities() {
+        const state = document.getElementById('state').value;
+        const citySelect = document.getElementById('city');
+        citySelect.innerHTML = '<option value="">Select City</option>'; // Reset cities
+
+        if (state === "Telangana") {
+            citySelect.innerHTML += '<option value="Hyderabad">Hyderabad</option>';
+            citySelect.innerHTML += '<option value="Warangal">Warangal</option>';
+            citySelect.innerHTML += '<option value="Nizamabad">Nizamabad</option>';
+        } else if (state === "Andhra Pradesh") {
+            citySelect.innerHTML += '<option value="Vijayawada">Vijayawada</option>';
+            citySelect.innerHTML += '<option value="Guntur">Guntur</option>';
+            citySelect.innerHTML += '<option value="Visakhapatnam">Visakhapatnam</option>';
+        } else if (state === "Karnataka") {
+            citySelect.innerHTML += '<option value="Bangalore">Bangalore</option>';
+            citySelect.innerHTML += '<option value="Mysore">Mysore</option>';
+            citySelect.innerHTML += '<option value="Mangalore">Mangalore</option>';
+        }
+    }
+
+    function validateForm() {
+        let valid = true;
+
+        const name = document.getElementById('name').value.trim();
+        const dob = document.getElementById('dob').value;
+        const gender = document.getElementById('gender').value;
+        const state = document.getElementById('state').value;
+        const city = document.getElementById('city').value;
+        const email = document.getElementById('email').value.trim();
+        const accountNumber = document.getElementById('accountNumber').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        document.querySelectorAll('.error').forEach((el) => el.innerText = '');
+
+        if (!name) {
+            document.getElementById('nameError').innerText = "Name is required.";
+            valid = false;
+        }
+        if (!dob) {
+            document.getElementById('dobError').innerText = "Date of Birth is required.";
+            valid = false;
+        }
+        if (!gender) {
+            document.getElementById('genderError').innerText = "Please select a gender.";
+            valid = false;
+        }
+        if (!state) {
+            document.getElementById('stateError').innerText = "Please select a state.";
+            valid = false;
+        }
+        if (!city) {
+            document.getElementById('cityError').innerText = "Please select a city.";
+            valid = false;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            document.getElementById('emailError').innerText = "Valid email is required.";
+            valid = false;
+        }
+        if (!accountNumber || !/^\d{10,18}$/.test(accountNumber)) {
+            document.getElementById('accountNumberError').innerText = "Enter a valid account number.";
+            valid = false;
+        }
+        if (!password || password.length < 8) {
+            document.getElementById('passwordError').innerText = "Password must be at least 8 characters long.";
+            valid = false;
+        }
+        if (confirmPassword !== password) {
+            document.getElementById('confirmPasswordError').innerText = "Passwords do not match.";
+            valid = false;
+        }
+
+        if (valid) {
+            alert("Registration successful!");
+            window.location.href = 'index.html';
+        } else {
+            alert("Please fill all the required fields correctly.");
+        }
+        return valid;
+    }
+</script>
+
+</body>
+</html>

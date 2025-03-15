@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Order Dashboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f0f8ff; /* Light background for a pleasant look */
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        nav {
+            background-color: #333;
+            padding: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #a7ff83; /* Light green hover effect */
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .orders-table th, .orders-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .orders-table th {
+            background-color: #f4f4f4;
+        }
+
+        .btn-refresh {
+            padding: 10px 15px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            cursor: pointer;
+            margin: 10px 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <ul>
+            <li><a href="videorefer.html"><i class="fas fa-video"></i>Reference Videos</a></li>
+            <li><a href="foodschedule1.html"><i class="fas fa-apple-alt"></i>Health Benefits</a></li>
+            <li><a href="aboutus1.html"><i class="fas fa-info-circle"></i>About Us</a></li>
+            <li><a href="contactus1.html"><i class="fas fa-envelope"></i>Contact Us</a></li>
+            <li><a href="orders.html"><i class="fas fa-box"></i>Orders</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <center><h2>Orders Dashboard for Seller: Banjara Hills, Hyderabad</h2></center>
+    <p style="text-align: center;">Below are the orders placed within a 5km radius:</p>
+
+    <!-- Orders Table -->
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Buyer Location</th>
+                <th>Distance (km)</th>
+            </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+            <!-- Dynamic rows will be populated here -->
+        </tbody>
+    </table>
+
+    <script>
+        // Seller's location (Banjara Hills, Hyderabad)
+        const sellerLocation = { latitude: 17.4126, longitude: 78.4396 };
+
+        // Generate 20 random buyers within 5km
+        function generateRandomBuyers() {
+            const buyers = [];
+            for (let i = 1; i <= 20; i++) {
+                const randomLatOffset = (Math.random() - 0.5) * 0.09; // ~5km latitude offset
+                const randomLonOffset = (Math.random() - 0.5) * 0.09; // ~5km longitude offset
+
+                buyers.push({
+                    id: i,
+                    location: {
+                        latitude: sellerLocation.latitude + randomLatOffset,
+                        longitude: sellerLocation.longitude + randomLonOffset
+                    }
+                });
+            }
+            return buyers;
+        }
+
+        const buyers = generateRandomBuyers();
+
+        // Function to calculate distance between two coordinates
+        function calculateDistance(lat1, lon1, lat2, lon2) {
+            const toRadians = (deg) => deg * (Math.PI / 180);
+            const earthRadius = 6371; // Radius of Earth in km
+
+            const dLat = toRadians(lat2 - lat1);
+            const dLon = toRadians(lon2 - lon1);
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                      Math.cos(toRadians(lat1)) * Math.cos(toRadians(lat2)) *
+                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return earthRadius * c;
+        }
+
+        // Function to refresh the orders table
+        function refreshOrders() {
+            const tableBody = document.getElementById("ordersTableBody");
+            tableBody.innerHTML = ""; // Clear previous table content
+
+            buyers.forEach((buyer) => {
+                const distance = calculateDistance(
+                    sellerLocation.latitude,
+                    sellerLocation.longitude,
+                    buyer.location.latitude,
+                    buyer.location.longitude
+                );
+
+                // Only display buyers within 5km
+                if (distance <= 5) {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${buyer.id}</td>
+                        <td>Lat: ${buyer.location.latitude.toFixed(4)}, Lon: ${buyer.location.longitude.toFixed(4)}</td>
+                        <td>${distance.toFixed(2)} km</td>
+                    `;
+                    tableBody.appendChild(row);
+                }
+            });
+        }
+
+        // Load orders on page load
+        window.onload = refreshOrders;
+    </script>
+</body>
+</html>

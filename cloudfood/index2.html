@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Cloud Food</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Body Styling */
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #6a11cb, #2575fc); /* Gradient background */
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        /* Navbar Styling */
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2em;
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s;
+            padding: 5px;
+        }
+
+        nav a:hover {
+            color: #a7ff83;
+        }
+
+        nav a i {
+            margin-right: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('./indeximage.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+        }
+
+        .hero-content p {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 20px;
+            text-align: center;
+            background-color: none;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .about h2 {
+            font-size: 2em;
+            color: #333;
+        }
+
+        .about p {
+            font-size: 1.2em;
+            color: #444;
+        }
+
+        /* Subscription Plans Section */
+        .plans {
+            display: flex;
+            justify-content: space-around;
+            padding: 30px 0;
+        }
+
+        .plan-card {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            width: 30%;
+            transition: transform 0.3s;
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .plan-card h3 {
+            font-size: 1.8em;
+            color: #2c6e49;
+        }
+
+        .plan-card p {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #00796b;
+            color: white;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav>
+        <a href="subscription.html"><i class="fas fa-credit-card"></i> Subscriptions</a>
+        <a href="foodschedule2.html"><i class="fas fa-apple-alt"></i> Benefits</a>
+        <a href="aboutus2.html"><i class="fas fa-info-circle"></i> About Us</a>
+        <a href="contactus2.html"><i class="fas fa-envelope"></i> Contact Us</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Cloud Food</h1>
+            <p>Your Health, Our Priority. Fresh and Nutritious Meals Delivered to Your Doorstep.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <h2>Why Choose Cloud Food?</h2>
+        <p>At Cloud Food, we provide healthy meals through flexible subscription plans, tailored to fit your lifestyle. Whether it's a 10-day, 15-day, or monthly plan, our meals are designed to meet your nutritional needs and support a healthier lifestyle.</p>
+    </section>
+
+    <!-- Subscription Plans Section -->
+    <section class="plans">
+        <h2 style="text-align:center; width: 100%; color: #2c6e49;">Our Subscription Plans</h2>
+        <div class="plan-card">
+            <h3>10-Day Plan</h3>
+            <p>Ideal for those wanting a short-term health boost. Enjoy a variety of balanced meals over 10 days.</p>
+        </div>
+        <div class="plan-card">
+            <h3>15-Day Plan</h3>
+            <p>A great option for a semi-monthly health focus with a range of nutritious options.</p>
+        </div>
+        <div class="plan-card">
+            <h3>Monthly Plan</h3>
+            <p>Experience the full benefits of healthy eating with our 30-day plan, perfect for ongoing wellness.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Cloud Food. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
